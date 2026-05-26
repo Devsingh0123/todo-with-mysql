@@ -63,7 +63,7 @@ export const getSingleTodo = async (req, res) => {
 
 export const getAllTodos = async (req, res) => {
   try {
-    const [result] = await db.query("SELECT * FROM todos");
+    const [result] = await db.query("SELECT * FROM todos ORDER BY created_at  DESC");
 
     console.log("alltodos", result);
     res.status(200).json({
@@ -77,6 +77,9 @@ export const getAllTodos = async (req, res) => {
     });
   }
 };
+
+
+
 export const updateTodo = async (req, res) => {
   try {
     const { id } = req.params;
